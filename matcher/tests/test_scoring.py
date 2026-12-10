@@ -50,7 +50,12 @@ def test_select_confident_refuses_to_guess_between_equals() -> None:
 def test_select_confident_takes_a_clear_winner_and_is_one_to_one() -> None:
     b1, b2 = line(1), line(2)
     l1, l2 = line(11), line(12)
-    scored = [Scored(pair(b1, l1), 0.95), Scored(pair(b1, l2), 0.55), Scored(pair(b2, l2), 0.9), Scored(pair(b2, l1), 0.5)]
+    scored = [
+        Scored(pair(b1, l1), 0.95),
+        Scored(pair(b1, l2), 0.55),
+        Scored(pair(b2, l2), 0.9),
+        Scored(pair(b2, l1), 0.5),
+    ]
     chosen = select_confident(scored, 0.6, 0.08)
     assert [(s.pair.bank.id, s.pair.ledger.id) for s in chosen] == [(1, 11), (2, 12)]
 
@@ -60,7 +65,9 @@ def test_select_confident_respects_min_score() -> None:
 
 
 def test_find_splits_finds_exact_sums_only() -> None:
-    parts = [SplitCandidate(line(i, amount=a), 0.9) for i, a in [(1, "400.00"), (2, "600.00"), (3, "250.50"), (4, "249.50")]]
+    parts = [
+        SplitCandidate(line(i, amount=a), 0.9) for i, a in [(1, "400.00"), (2, "600.00"), (3, "250.50"), (4, "249.50")]
+    ]
     found = find_splits(1_000_0000, parts, Policy(), shared_reference=False)
     sums = {tuple(sorted(c.line.id for c in s.members)) for s in found}
     assert sums == {(1, 2)}
