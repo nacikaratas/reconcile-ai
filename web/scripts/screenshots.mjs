@@ -27,6 +27,22 @@ async function textPage(title, text, name) {
   await p.close();
 }
 
+async function textShots() {
+// benchmark and EXPLAIN output as terminal-style images
+  const strip = (s) => s.replace(/\x1b\[[0-9;]*m/g, '');
+  await textPage('python -m reconcile eval   (synthetic month, 112 ground-truth groups)', strip(readFileSync(join(docs, 'benchmark.txt'), 'utf8')), '08-benchmark.png');
+  const explain = strip(readFileSync(join(docs, 'explain-queries.txt'), 'utf8')).split('\n');
+  await textPage('EXPLAIN (ANALYZE, BUFFERS): candidate queries on 126k lines per side', explain.slice(0, 20).join('\n') + '\n' + explain.slice(20, 52).join('\n'), '09-explain-analyze.png');
+  
+  
+}
+
+if (process.env.ONLY_TEXT) {
+  await textShots();
+  await browser.close();
+  process.exit(0);
+}
+
 await page.goto(WEB);
 await page.getByRole('button', { name: 'Load sample month' }).click();
 await page.getByText('Sample month loaded').waitFor({ timeout: 60000 });
@@ -87,11 +103,7 @@ await page.waitForSelector('.swagger-ui');
 await page.waitForTimeout(800);
 await shot('07-swagger-ui.png', { clip: { x: 0, y: 0, width: 1440, height: 960 } });
 
-// benchmark and EXPLAIN output as terminal-style images
-const strip = (s) => s.replace(/\x1b\[[0-9;]*m/g, '');
-await textPage('python -m reconcile eval   (synthetic month, 112 ground-truth groups)', strip(readFileSync(join(docs, 'benchmark.txt'), 'utf8')), '08-benchmark.png');
-const explain = strip(readFileSync(join(docs, 'explain-queries.txt'), 'utf8')).split('\n');
-await textPage('EXPLAIN (ANALYZE, BUFFERS): candidate queries on 126k lines per side', explain.slice(0, 20).join('\n') + '\n' + explain.slice(20, 52).join('\n'), '09-explain-analyze.png');
+await textShots();
 
 await browser.close();
 console.log('screenshots written to', out);

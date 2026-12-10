@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import os
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -123,7 +124,7 @@ def render(ev: Evaluation) -> str:
         tiers.add_column(col, justify="right" if col != "tier" else "left")
     for tier, (n, ok, auto) in ev.by_tier.items():
         tiers.add_row(tier, str(n), str(ok), str(auto))
-    console = Console(record=True, width=100)
+    console = Console(record=True, width=100, file=io.StringIO())
     console.print(table)
     console.print(tiers)
     summary: dict[str, Any] = {
