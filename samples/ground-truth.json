@@ -1,0 +1,1070 @@
+{
+  "note": "Synthetic data. Each group lists bank vouchers (Dekont No / AcctSvcrRef) and ledger document numbers that belong together.",
+  "groups": [
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0087"
+      ],
+      "ledger": [
+        "GL-0095"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0130"
+      ],
+      "ledger": [
+        "GL-0134"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0102"
+      ],
+      "ledger": [
+        "GL-0110"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0114"
+      ],
+      "ledger": [
+        "GL-0123"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0131"
+      ],
+      "ledger": [
+        "GL-0135"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0088"
+      ],
+      "ledger": [
+        "GL-0098"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0078"
+      ],
+      "ledger": [
+        "GL-0083"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0099"
+      ],
+      "ledger": [
+        "GL-0094"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0100"
+      ],
+      "ledger": [
+        "GL-0096"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0119"
+      ],
+      "ledger": [
+        "GL-0130"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0084"
+      ],
+      "ledger": [
+        "GL-0090"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0056"
+      ],
+      "ledger": [
+        "GL-0067"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0038"
+      ],
+      "ledger": [
+        "GL-0053"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0134"
+      ],
+      "ledger": [
+        "GL-0141"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0085"
+      ],
+      "ledger": [
+        "GL-0087"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0063"
+      ],
+      "ledger": [
+        "GL-0074"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0040"
+      ],
+      "ledger": [
+        "GL-0049"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0074"
+      ],
+      "ledger": [
+        "GL-0078"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0021"
+      ],
+      "ledger": [
+        "GL-0024"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0023"
+      ],
+      "ledger": [
+        "GL-0033"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0064"
+      ],
+      "ledger": [
+        "GL-0075"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0106"
+      ],
+      "ledger": [
+        "GL-0108"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0086"
+      ],
+      "ledger": [
+        "GL-0093"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0019"
+      ],
+      "ledger": [
+        "GL-0037"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0011"
+      ],
+      "ledger": [
+        "GL-0022"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0030"
+      ],
+      "ledger": [
+        "GL-0038"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0049"
+      ],
+      "ledger": [
+        "GL-0055"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0075"
+      ],
+      "ledger": [
+        "GL-0084"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0133"
+      ],
+      "ledger": [
+        "GL-0138"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0041"
+      ],
+      "ledger": [
+        "GL-0056"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0053"
+      ],
+      "ledger": [
+        "GL-0068"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0073"
+      ],
+      "ledger": [
+        "GL-0076"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0039"
+      ],
+      "ledger": [
+        "GL-0048"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0032"
+      ],
+      "ledger": [
+        "GL-0050"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0098"
+      ],
+      "ledger": [
+        "GL-0100"
+      ]
+    },
+    {
+      "kind": "exact",
+      "bank": [
+        "BK-0120"
+      ],
+      "ledger": [
+        "GL-0124"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0097"
+      ],
+      "ledger": [
+        "GL-0107"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0082"
+      ],
+      "ledger": [
+        "GL-0086"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0094"
+      ],
+      "ledger": [
+        "GL-0091"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0058"
+      ],
+      "ledger": [
+        "GL-0063"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0010"
+      ],
+      "ledger": [
+        "GL-0023"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0080"
+      ],
+      "ledger": [
+        "GL-0073"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0113"
+      ],
+      "ledger": [
+        "GL-0113"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0057"
+      ],
+      "ledger": [
+        "GL-0071"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0072"
+      ],
+      "ledger": [
+        "GL-0070"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0103"
+      ],
+      "ledger": [
+        "GL-0104"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0031"
+      ],
+      "ledger": [
+        "GL-0043"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0018"
+      ],
+      "ledger": [
+        "GL-0021"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0052"
+      ],
+      "ledger": [
+        "GL-0062"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0122"
+      ],
+      "ledger": [
+        "GL-0127"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0012"
+      ],
+      "ledger": [
+        "GL-0018"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0027"
+      ],
+      "ledger": [
+        "GL-0042"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0111"
+      ],
+      "ledger": [
+        "GL-0122"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0095"
+      ],
+      "ledger": [
+        "GL-0088"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0101"
+      ],
+      "ledger": [
+        "GL-0097"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0118"
+      ],
+      "ledger": [
+        "GL-0121"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0115"
+      ],
+      "ledger": [
+        "GL-0114"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0116"
+      ],
+      "ledger": [
+        "GL-0115"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0006"
+      ],
+      "ledger": [
+        "GL-0017"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0093"
+      ],
+      "ledger": [
+        "GL-0101"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0129"
+      ],
+      "ledger": [
+        "GL-0133"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0042"
+      ],
+      "ledger": [
+        "GL-0044"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0055"
+      ],
+      "ledger": [
+        "GL-0054"
+      ]
+    },
+    {
+      "kind": "unique",
+      "bank": [
+        "BK-0123"
+      ],
+      "ledger": [
+        "GL-0131"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0022"
+      ],
+      "ledger": [
+        "GL-0028"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0028"
+      ],
+      "ledger": [
+        "GL-0029"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0013"
+      ],
+      "ledger": [
+        "GL-0030"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0024"
+      ],
+      "ledger": [
+        "GL-0034"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0017"
+      ],
+      "ledger": [
+        "GL-0035"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0025"
+      ],
+      "ledger": [
+        "GL-0025"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0127"
+      ],
+      "ledger": [
+        "GL-0136"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0128"
+      ],
+      "ledger": [
+        "GL-0139"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0132"
+      ],
+      "ledger": [
+        "GL-0140"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0045"
+      ],
+      "ledger": [
+        "GL-0051"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0046"
+      ],
+      "ledger": [
+        "GL-0045"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0034"
+      ],
+      "ledger": [
+        "GL-0052"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0068"
+      ],
+      "ledger": [
+        "GL-0079"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0061"
+      ],
+      "ledger": [
+        "GL-0072"
+      ]
+    },
+    {
+      "kind": "same_amount",
+      "bank": [
+        "BK-0069"
+      ],
+      "ledger": [
+        "GL-0080"
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "bank": [
+        "BK-0008"
+      ],
+      "ledger": [
+        "GL-0019"
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "bank": [
+        "BK-0009"
+      ],
+      "ledger": [
+        "GL-0020"
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "bank": [
+        "BK-0014"
+      ],
+      "ledger": [
+        "GL-0031"
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "bank": [
+        "BK-0015"
+      ],
+      "ledger": [
+        "GL-0032"
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "bank": [
+        "BK-0070"
+      ],
+      "ledger": [
+        "GL-0081"
+      ]
+    },
+    {
+      "kind": "ambiguous",
+      "bank": [
+        "BK-0071"
+      ],
+      "ledger": [
+        "GL-0082"
+      ]
+    },
+    {
+      "kind": "split_1n",
+      "bank": [
+        "BK-0136"
+      ],
+      "ledger": [
+        "GL-0143",
+        "GL-0137"
+      ]
+    },
+    {
+      "kind": "split_1n",
+      "bank": [
+        "BK-0110"
+      ],
+      "ledger": [
+        "GL-0092",
+        "GL-0099",
+        "GL-0089"
+      ]
+    },
+    {
+      "kind": "split_1n",
+      "bank": [
+        "BK-0125"
+      ],
+      "ledger": [
+        "GL-0116",
+        "GL-0111",
+        "GL-0117",
+        "GL-0118"
+      ]
+    },
+    {
+      "kind": "split_1n",
+      "bank": [
+        "BK-0135"
+      ],
+      "ledger": [
+        "GL-0142",
+        "GL-0132",
+        "GL-0129"
+      ]
+    },
+    {
+      "kind": "split_1n",
+      "bank": [
+        "BK-0062"
+      ],
+      "ledger": [
+        "GL-0066",
+        "GL-0059",
+        "GL-0057",
+        "GL-0060"
+      ]
+    },
+    {
+      "kind": "split_1n",
+      "bank": [
+        "BK-0037"
+      ],
+      "ledger": [
+        "GL-0036",
+        "GL-0040",
+        "GL-0027",
+        "GL-0046"
+      ]
+    },
+    {
+      "kind": "split_1n",
+      "bank": [
+        "BK-0121"
+      ],
+      "ledger": [
+        "GL-0106",
+        "GL-0128"
+      ]
+    },
+    {
+      "kind": "merge_n1",
+      "bank": [
+        "BK-0105",
+        "BK-0108"
+      ],
+      "ledger": [
+        "GL-0119"
+      ]
+    },
+    {
+      "kind": "merge_n1",
+      "bank": [
+        "BK-0104",
+        "BK-0107",
+        "BK-0112"
+      ],
+      "ledger": [
+        "GL-0120"
+      ]
+    },
+    {
+      "kind": "merge_n1",
+      "bank": [
+        "BK-0067",
+        "BK-0077"
+      ],
+      "ledger": [
+        "GL-0085"
+      ]
+    },
+    {
+      "kind": "merge_n1",
+      "bank": [
+        "BK-0051",
+        "BK-0054",
+        "BK-0060"
+      ],
+      "ledger": [
+        "GL-0069"
+      ]
+    },
+    {
+      "kind": "late",
+      "bank": [
+        "BK-0033"
+      ],
+      "ledger": [
+        "GL-0010"
+      ]
+    },
+    {
+      "kind": "late",
+      "bank": [
+        "BK-0059"
+      ],
+      "ledger": [
+        "GL-0013"
+      ]
+    },
+    {
+      "kind": "late",
+      "bank": [
+        "BK-0007"
+      ],
+      "ledger": [
+        "GL-0005"
+      ]
+    },
+    {
+      "kind": "late",
+      "bank": [
+        "BK-0089"
+      ],
+      "ledger": [
+        "GL-0012"
+      ]
+    },
+    {
+      "kind": "late",
+      "bank": [
+        "BK-0043"
+      ],
+      "ledger": [
+        "GL-0004"
+      ]
+    },
+    {
+      "kind": "late",
+      "bank": [
+        "BK-0050"
+      ],
+      "ledger": [
+        "GL-0008"
+      ]
+    },
+    {
+      "kind": "late",
+      "bank": [
+        "BK-0004"
+      ],
+      "ledger": [
+        "GL-0002"
+      ]
+    },
+    {
+      "kind": "late",
+      "bank": [
+        "BK-0044"
+      ],
+      "ledger": [
+        "GL-0007"
+      ]
+    },
+    {
+      "kind": "late",
+      "bank": [
+        "BK-0003"
+      ],
+      "ledger": [
+        "GL-0006"
+      ]
+    },
+    {
+      "kind": "late",
+      "bank": [
+        "BK-0002"
+      ],
+      "ledger": [
+        "GL-0003"
+      ]
+    },
+    {
+      "kind": "referee",
+      "bank": [
+        "BK-0092"
+      ],
+      "ledger": [
+        "GL-0015"
+      ]
+    },
+    {
+      "kind": "referee",
+      "bank": [
+        "BK-0048"
+      ],
+      "ledger": [
+        "GL-0011"
+      ]
+    },
+    {
+      "kind": "referee",
+      "bank": [
+        "BK-0079"
+      ],
+      "ledger": [
+        "GL-0014"
+      ]
+    },
+    {
+      "kind": "referee",
+      "bank": [
+        "BK-0005"
+      ],
+      "ledger": [
+        "GL-0009"
+      ]
+    },
+    {
+      "kind": "referee",
+      "bank": [
+        "BK-0029"
+      ],
+      "ledger": [
+        "GL-0016"
+      ]
+    },
+    {
+      "kind": "referee",
+      "bank": [
+        "BK-0001"
+      ],
+      "ledger": [
+        "GL-0001"
+      ]
+    }
+  ],
+  "must_stay_unmatched": {
+    "BK-0096": "trap: same amount and date, different party",
+    "GL-0112": "trap: same amount and date, different party",
+    "BK-0036": "trap: same amount and date, different party",
+    "GL-0061": "trap: same amount and date, different party",
+    "BK-0047": "trap: same amount and date, different party",
+    "GL-0065": "trap: same amount and date, different party",
+    "BK-0091": "trap: same amount and date, different party",
+    "GL-0105": "trap: same amount and date, different party",
+    "BK-0109": "trap: same amount and date, different party",
+    "GL-0126": "trap: same amount and date, different party",
+    "BK-0016": "trap: same amount and date, different party",
+    "GL-0041": "trap: same amount and date, different party",
+    "BK-0035": "trap: same amount and date, different party",
+    "GL-0058": "trap: same amount and date, different party",
+    "BK-0026": "trap: same amount and date, different party",
+    "GL-0047": "trap: same amount and date, different party",
+    "BK-0083": "bank-only: fee or interest, no ledger entry yet",
+    "BK-0081": "bank-only: fee or interest, no ledger entry yet",
+    "BK-0066": "bank-only: fee or interest, no ledger entry yet",
+    "BK-0020": "bank-only: fee or interest, no ledger entry yet",
+    "BK-0126": "bank-only: fee or interest, no ledger entry yet",
+    "BK-0090": "bank-only: fee or interest, no ledger entry yet",
+    "BK-0065": "bank-only: fee or interest, no ledger entry yet",
+    "BK-0076": "bank-only: fee or interest, no ledger entry yet",
+    "BK-0117": "bank-only: fee or interest, no ledger entry yet",
+    "BK-0124": "bank-only: fee or interest, no ledger entry yet",
+    "GL-0125": "ledger-only: outstanding cheque, not cleared by the bank",
+    "GL-0077": "ledger-only: outstanding cheque, not cleared by the bank",
+    "GL-0064": "ledger-only: outstanding cheque, not cleared by the bank",
+    "GL-0103": "ledger-only: outstanding cheque, not cleared by the bank",
+    "GL-0102": "ledger-only: outstanding cheque, not cleared by the bank",
+    "GL-0109": "ledger-only: outstanding cheque, not cleared by the bank",
+    "GL-0039": "ledger-only: outstanding cheque, not cleared by the bank",
+    "GL-0026": "ledger-only: outstanding cheque, not cleared by the bank"
+  }
+}
