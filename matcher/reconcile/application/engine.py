@@ -91,7 +91,9 @@ class ReconciliationEngine:
     def _exact(self, run_id: int, account_id: int) -> TierReport:
         report = TierReport(Tier.EXACT)
         for pair in unique_pairs(self._store.reference_pairs(account_id)):
-            why = f"same amount {pair.bank.amount} {pair.bank.currency} and same reference {pair.bank.reference_key}"
+            why = (
+                f"same amount {pair.bank.amount:.2f} {pair.bank.currency} and same reference {pair.bank.reference_key}"
+            )
             proposal = Proposal(Tier.EXACT, (pair.bank.id,), (pair.ledger.id,), 1.0, GroupStatus.AUTO_MATCHED, why)
             self._commit(run_id, account_id, report, proposal)
         return report
@@ -106,7 +108,7 @@ class ReconciliationEngine:
                 AD_BASE + AD_DATE * date_proximity(pair.days_apart, window) + AD_TEXT * min(1.0, 2 * text), 3
             )
             why = (
-                f"same amount {pair.bank.amount} {pair.bank.currency}, {pair.days_apart} day(s) apart, "
+                f"same amount {pair.bank.amount:.2f} {pair.bank.currency}, {pair.days_apart} day(s) apart, "
                 f"the only candidate on both sides; text agreement {text:.2f}"
             )
             proposal = Proposal(
@@ -123,7 +125,7 @@ class ReconciliationEngine:
         for s in select_confident(scored, self._policy.fuzzy_min_score, self._policy.fuzzy_margin):
             confidence = round(min(s.score, 0.99), 3)
             why = (
-                f"same amount {s.pair.bank.amount} {s.pair.bank.currency}, {s.pair.days_apart} day(s) apart, "
+                f"same amount {s.pair.bank.amount:.2f} {s.pair.bank.currency}, {s.pair.days_apart} day(s) apart, "
                 f"narrative similarity {text_score(s.pair.bank.text, s.pair.ledger.text):.2f}"
             )
             proposal = Proposal(
@@ -149,7 +151,7 @@ class ReconciliationEngine:
             members = tuple(sorted(c.line.id for c in best.members))
             side = "bank line" if query.anchor_is_bank else "ledger entry"
             why = (
-                f"one {side} of {query.anchor.amount} {query.anchor.currency} equals the sum of {len(members)} "
+                f"one {side} of {query.anchor.amount:.2f} {query.anchor.currency} equals the sum of {len(members)} "
                 f"entries on the other side (mean text relevance {best.mean_relevance:.2f}"
                 f"{', shared reference' if shared else ''}); {len(rivals)} alternative combination(s)"
             )
@@ -189,7 +191,7 @@ class ReconciliationEngine:
         for s in select_confident(scored, EMBED_COSINE_WEIGHT * p.embedding_min_cosine, p.embedding_margin):
             confidence = round(min(s.score, EMBED_MAX_CONFIDENCE), 3)
             why = (
-                f"same amount {s.pair.bank.amount} {s.pair.bank.currency}, {s.pair.days_apart} day(s) apart, "
+                f"same amount {s.pair.bank.amount:.2f} {s.pair.bank.currency}, {s.pair.days_apart} day(s) apart, "
                 f"embedding cosine similarity {s.pair.cosine:.2f}"
             )
             proposal = Proposal(

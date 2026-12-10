@@ -28,6 +28,7 @@ def main() -> None:
     serve_p = sub.add_parser("serve", help="run the HTTP service")
     serve_p.add_argument("--port", type=int, default=8000)
     sub.add_parser("eval", help="run the synthetic benchmark against a throw-away PostgreSQL (needs Docker)")
+    sub.add_parser("explain", help="index benchmark with EXPLAIN ANALYZE on a scratch database")
     sub.add_parser("samples", help="write sample statements and ledger files into ../samples")
     args = parser.parse_args()
     if args.command == "serve":
@@ -36,6 +37,10 @@ def main() -> None:
         from reconcile.simulation.evaluate import main as eval_main
 
         eval_main()
+    elif args.command == "explain":
+        from reconcile.simulation.bench import main as bench_main
+
+        bench_main()
     else:
         from reconcile.simulation.samples import main as samples_main
 

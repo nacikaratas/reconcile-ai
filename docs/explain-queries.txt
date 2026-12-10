@@ -1,0 +1,110 @@
+rows: 126,000 bank + 126,000 ledger, of which 6,000 per side are still unmatched
+
+index sizes (partial indexes cover only the open working set):
+  bank_group_idx                           768 kB
+  bank_open_amount_date_idx                376 kB
+  bank_open_ref_idx                        96 kB
+  bank_transactions_account_id_dedupe_key_key 17 MB
+  bank_transactions_pkey                   2776 kB
+  ledger_entries_pkey                      2776 kB
+  ledger_external_uq                       8192 bytes
+  ledger_group_idx                         768 kB
+  ledger_open_amount_date_idx              376 kB
+  ledger_open_cp_trgm_idx                  1184 kB
+  ledger_open_desc_trgm_idx                2912 kB
+  ledger_open_embedding_idx                4752 kB
+  ledger_open_ref_idx                      96 kB
+  ledger_entries (table)                   164 MB
+
+=== tier 2/3: same amount within +-3 days (open lines only) ===
+Merge Join (actual time=0.050..15.351 rows=6000 loops=1)
+  Merge Cond: (b.amount = l.amount)
+  Join Filter: ((l.currency = b.currency) AND (l.entry_date >= (b.booking_date - 3)) AND (l.entry_date <= (b.booking_date + 3)))
+  Rows Removed by Join Filter: 6000
+  Buffers: shared hit=17022 read=1092 written=1092
+  ->  Index Scan using bank_open_amount_date_idx on bank_transactions b (actual time=0.030..7.186 rows=6000 loops=1)
+        Index Cond: (account_id = 1)
+        Buffers: shared hit=4995 read=1046 written=1046
+  ->  Index Scan using ledger_open_amount_date_idx on ledger_entries l (actual time=0.015..4.100 rows=11999 loops=1)
+        Index Cond: (account_id = 1)
+        Buffers: shared hit=12027 read=46 written=46
+Planning:
+  Buffers: shared hit=222 read=12 written=12
+Planning Time: 0.578 ms
+Execution Time: 15.573 ms
+
+=== tier 1: equal reference key ===
+Nested Loop (actual time=0.051..6.607 rows=2000 loops=1)
+  Buffers: shared hit=9000 read=11 written=11
+  ->  Index Scan using bank_open_ref_idx on bank_transactions b (actual time=0.041..1.012 rows=2000 loops=1)
+        Index Cond: (account_id = 1)
+        Buffers: shared hit=1000 read=11 written=11
+  ->  Index Scan using ledger_open_amount_date_idx on ledger_entries l (actual time=0.002..0.002 rows=1 loops=2000)
+        Index Cond: ((account_id = 1) AND (amount = b.amount))
+        Filter: (reference_key = b.reference_key)
+        Rows Removed by Filter: 1
+        Buffers: shared hit=8000
+Planning:
+  Buffers: shared hit=21
+Planning Time: 0.249 ms
+Execution Time: 6.680 ms
+
+=== split: trigram candidates for one bank line (GIN) ===
+Limit (actual time=16.222..16.225 rows=15 loops=1)
+  Buffers: shared hit=6038
+  ->  Sort (actual time=16.221..16.222 rows=15 loops=1)
+        Sort Key: (similarity(counterparty_norm, 'party 17'::text)) DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=6038
+        ->  Index Scan using ledger_open_amount_date_idx on ledger_entries o (actual time=0.013..15.558 rows=6000 loops=1)
+              Index Cond: (account_id = 1)
+              Filter: ((counterparty_norm % 'party 17'::text) OR (description_norm % 'havale acme fatura odeme'::text))
+              Buffers: shared hit=6038
+Planning:
+  Buffers: shared hit=28
+Planning Time: 0.638 ms
+Execution Time: 16.249 ms
+
+=== suggestions: 5 nearest open ledger entries by cosine distance (HNSW) ===
+Limit (actual time=0.413..0.418 rows=5 loops=1)
+  Buffers: shared hit=143 read=40 written=40
+  InitPlan 1 (returns $0)
+    ->  Index Scan using bank_transactions_pkey on bank_transactions (actual time=0.021..0.021 rows=1 loops=1)
+          Index Cond: (id = 120500)
+          Buffers: shared hit=1 read=2 written=2
+  ->  Index Scan using ledger_open_embedding_idx on ledger_entries o (actual time=0.412..0.416 rows=5 loops=1)
+        Order By: (embedding <=> $0)
+        Filter: (account_id = 1)
+        Buffers: shared hit=143 read=40 written=40
+Planning:
+  Buffers: shared hit=23 read=1 written=1
+Planning Time: 0.211 ms
+Execution Time: 0.481 ms
+
+full (non-partial) composite indexes for comparison:
+  bank_full_idx                            5016 kB
+  ledger_full_idx                          5016 kB
+
+=== tier 2/3 again with FULL indexes ===
+Gather (actual time=2.303..18.123 rows=6000 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=31051 read=304
+  ->  Nested Loop (actual time=0.714..9.632 rows=2000 loops=3)
+        Buffers: shared hit=31051 read=304
+        ->  Parallel Bitmap Heap Scan on ledger_entries l (actual time=0.675..1.581 rows=2000 loops=3)
+              Recheck Cond: (match_group_id IS NULL)
+              Filter: (account_id = 1)
+              Heap Blocks: exact=459
+              Buffers: shared hit=1002 read=147
+              ->  Bitmap Index Scan on ledger_open_cp_trgm_idx (actual time=1.826..1.826 rows=6000 loops=1)
+                    Buffers: shared hit=2 read=147
+        ->  Index Scan using bank_full_idx on bank_transactions b (actual time=0.003..0.004 rows=1 loops=6000)
+              Index Cond: ((account_id = 1) AND (amount = l.amount))
+              Filter: ((match_group_id IS NULL) AND (l.currency = currency) AND (l.entry_date >= (booking_date - 3)) AND (l.entry_date <= (booking_date + 3)))
+              Rows Removed by Filter: 1
+              Buffers: shared hit=30049 read=157
+Planning:
+  Buffers: shared hit=109 read=2
+Planning Time: 0.441 ms
+Execution Time: 18.375 ms
