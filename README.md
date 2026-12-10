@@ -200,9 +200,9 @@ docs/            adr/ · database.md · explain-queries.txt · benchmark.txt · 
 - [ADR 0003: the LLM is an advisory referee](docs/adr/0003-the-llm-is-a-referee-not-a-decider.md)
 - [Database design, indexes and measured `EXPLAIN ANALYZE`](docs/database.md)
 
-Also: one pass of real-stack testing caught nothing contradicting the unit tests, but a typo in a Turkish-letter
-translation table (13 source letters, 14 target letters) was caught the first time the engine ran, because SQL
-`translate()` and Python `str.maketrans` fail differently on mismatched lengths. Both are now pinned by a parity test.
+A bug worth mentioning: the Turkish-letter folding table was written with 13 source letters and 14 target letters.
+Python's `str.maketrans` refused it at import time, but SQL `translate()` would have *silently mis-mapped* letters
+(`Ğ` → `s`). The SQL and Python implementations are now pinned together by a parity test over Turkish sample strings.
 
 ## Roadmap (deliberately not in this release)
 
