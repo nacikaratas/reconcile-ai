@@ -1,0 +1,33 @@
+[project]
+name = "reconcile"
+version = "1.0.0"
+description = "Tiered bank reconciliation engine: exact, amount+date window, fuzzy (trigram), split 1-N/N-1, embeddings (pgvector) and an LLM referee"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "RUF001", "RUF003"]
+"reconcile/domain/text.py" = ["RUF001"]
+"reconcile/domain/embedding.py" = ["RUF001"]
+"reconcile/simulation/*" = ["RUF001", "E501"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["testcontainers.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: needs Docker (PostgreSQL + pgvector via Testcontainers)"]
