@@ -1,0 +1,78 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  matcher:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: matcher
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: matcher/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Typecheck (mypy --strict)
+        run: mypy reconcile tests
+      - name: Unit tests
+        run: pytest -q -m "not integration"
+      - name: Integration tests (Testcontainers, PostgreSQL 16 + pgvector)
+        run: pytest -q -m integration
+
+  gateway:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: gateway/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: "Unit tests with coverage (domain >= 80%)"
+        run: npm run test:cov
+      - name: "Integration tests (Testcontainers, PostgreSQL + pgvector)"
+        run: npm run test:integration
+      - name: Build
+        run: npm run build
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build
+        run: npm run build
+
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f matcher/Dockerfile -t reconcile-matcher .
+      - run: docker build -f gateway/Dockerfile -t reconcile-gateway .
+      - run: docker build -t reconcile-web web
