@@ -1,0 +1,61 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: reconcile
+    ports:
+      - "5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d reconcile"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  matcher:
+    build:
+      context: .
+      dockerfile: matcher/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/reconcile
+      CORS_ORIGINS: http://localhost:3004
+      # offline (default, no key): hashing embedder + heuristic referee.
+      # openai: any OpenAI-compatible endpoint (Gemini, Groq, Ollama) for embeddings and the LLM referee.
+      LLM_MODE: ${LLM_MODE:-offline}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gemini-2.0-flash}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-004}
+    ports:
+      - "8003:8003"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/reconcile
+      MATCHER_URL: http://matcher:8003
+      CORS_ORIGINS: http://localhost:3004
+      DEMO_ENABLED: "true"
+    ports:
+      - "3003:3003"
+    depends_on:
+      db:
+        condition: service_healthy
+      matcher:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3003
+    ports:
+      - "3004:3004"
+    depends_on:
+      - gateway
